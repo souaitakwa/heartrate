@@ -7,17 +7,22 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
+
 function extractHeartRates(logString: string): number[] {
-  const regex = /HeartRate\s*=\s*(\d+)/g;
-  const heartRates: number[] = [];
-  let match;
+    const regex = /HeartRate\s*=\s*(\d+)/g;
+    const heartRates: number[] = [];
+    let match;
 
-  while ((match = regex.exec(logString)) !== null) {
-    heartRates.push(parseInt(match[1], 10));
-  }
+    while ((match = regex.exec(logString)) !== null) {
+        const value = parseInt(match[1], 10);
+        if (value > 0 && value < 250) {
+            heartRates.push(value);
+        }
+    }
 
-  return heartRates;
+    return heartRates;
 }
+
 
 app.post('/api/extract-heartrates', (req: Request, res: Response) => {
   try {
